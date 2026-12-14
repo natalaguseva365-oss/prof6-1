@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head><meta charset="UTF-8"><title>kalibrovka</title>
+<style>body{margin:0;background:#EAF6EE;} #z div{pointer-events:none;} .hint{font-size:20px;color:#2E7D32;font-weight:bold;padding:8px 12px;font-family:Arial;}</style>
+</head>
+<body>
+<div class="hint">Наташа, тыкни пальцем в каждое отличие на этой картинке (ёлка, лодка, плащ, мотор). Точки появятся сами.</div>
+<div style="position:relative;max-width:520px;margin:0 auto;">
+  <img id="im" src="images/otl_stalo.jpg" style="width:100%;display:block;">
+  <div id="z"></div>
+</div>
+<script>
+var pts = [];
+var im = document.getElementById('im');
+function upd() {
+  document.title = 'KLB ' + JSON.stringify(pts);
+  var z = document.getElementById('z');
+  z.innerHTML = '';
+  pts.forEach(function (p, i) {
+    var d = document.createElement('div');
+    d.style.cssText = 'position:absolute;left:' + p.x + '%;top:' + p.y + '%;width:34px;height:34px;border:4px solid #2E7D32;border-radius:50%;transform:translate(-50%,-50%);background:rgba(165,214,167,.45);';
+    var n = document.createElement('span');
+    n.textContent = i + 1;
+    n.style.cssText = 'position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:16px;font-weight:bold;color:#1B5E20;';
+    d.appendChild(n);
+    z.appendChild(d);
+  });
+}
+im.addEventListener('pointerdown', function (e) {
+  var r = im.getBoundingClientRect();
+  var x = +((e.clientX - r.left) / r.width * 100).toFixed(1);
+  var y = +((e.clientY - r.top) / r.height * 100).toFixed(1);
+  pts.push({ x: x, y: y });
+  upd();
+});
+upd();
+</script>
+</body>
+</html>
